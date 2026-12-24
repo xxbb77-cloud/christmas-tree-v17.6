@@ -121,13 +121,81 @@
   }
   .music-hint.show{opacity:1;transform:translateY(-50%) translateX(0)}
 
+
+  /* ---------- 特效红苹果 ---------- */
+  .hang{
+    position:fixed;top:0;z-index:4;pointer-events:none;
+    left:clamp(14%,23vw,29%);
+    display:flex;flex-direction:column;align-items:center;
+    transform-origin:50% 0;
+    animation:hangSwing 7.5s ease-in-out infinite;
+  }
+  .hang .string{
+    width:1px;height:clamp(96px,23vh,220px);
+    background:linear-gradient(to bottom,rgba(233,193,128,0) 0%,rgba(233,193,128,.16) 22%,rgba(233,193,128,.52) 100%);
+  }
+  .apple{
+    position:relative;
+    width:clamp(56px,8.2vw,104px);
+    filter:drop-shadow(0 0 20px rgba(255,78,62,.5)) drop-shadow(0 10px 26px rgba(0,0,0,.55));
+    animation:appleBob 5s ease-in-out infinite;
+    will-change:transform;
+  }
+  .apple svg{width:100%;height:auto;display:block;overflow:visible}
+  .apple .halo{
+    position:absolute;inset:-38%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,74,58,.22) 0%,rgba(255,74,58,.08) 44%,rgba(255,74,58,0) 74%);
+    animation:haloPulse 4.2s ease-in-out infinite;
+  }
+  .apple .shine{
+    position:absolute;inset:0;border-radius:45% 45% 48% 48%;
+    background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 58%);
+    background-size:260% 100%;
+    animation:shineSweep 5.5s ease-in-out infinite;
+    mix-blend-mode:screen;
+    -webkit-mask:radial-gradient(closest-side,#000 68%,transparent 74%);
+    mask:radial-gradient(closest-side,#000 68%,transparent 74%);
+  }
+  .apple .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe6b8;
+    box-shadow:0 0 10px 2px rgba(255,196,120,.85);opacity:0}
+  .apple .spark.s1{top:2%;left:14%;animation:twinkle 3.4s ease-in-out .2s infinite}
+  .apple .spark.s2{top:58%;right:-6%;animation:twinkle 4.1s ease-in-out 1.1s infinite}
+  .apple .spark.s3{bottom:6%;left:-4%;animation:twinkle 3.8s ease-in-out 2.2s infinite}
+
+  @keyframes hangSwing{
+    0%,100%{transform:rotate(-2.3deg)}
+    50%{transform:rotate(2.3deg)}
+  }
+  @keyframes appleBob{
+    0%,100%{transform:translateY(-3px)}
+    50%{transform:translateY(3px)}
+  }
+  @keyframes haloPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+  @keyframes shineSweep{0%,62%{background-position:180% 0}88%,100%{background-position:-80% 0}}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}}
+
+  /* ---------- 祝福语 ---------- */
+  .greet{
+    margin-top:clamp(12px,2.4vw,18px);
+    font-size:clamp(13px,3.5vw,19px);
+    letter-spacing:.14em;line-height:1.7;
+    color:#f3d9a5;
+    text-shadow:0 0 24px rgba(233,193,128,.35);
+  }
+  .greet b{font-weight:500;color:#fff3d8}
+
   @media (max-width:520px){
+    .hang{left:7%}
+    .hang .string{height:clamp(64px,13vh,120px)}
+    .apple{width:58px}
     .hud-bottom{flex-direction:column;align-items:flex-start;gap:8px}
     .build{letter-spacing:.2em}
   }
   @media (prefers-reduced-motion:reduce){
     .grain{animation:none}
     .title-wrap{animation:none;opacity:1}
+    .hang,.apple,.apple .halo,.apple .shine,.apple .spark{animation:none}
+    .apple .spark{opacity:.8}
   }
 </style>
 </head>
@@ -135,6 +203,40 @@
 <canvas id="scene"></canvas>
 <div class="vignette"></div>
 <div class="grain"></div>
+
+<div class="hang" aria-hidden="true">
+  <span class="string"></span>
+  <div class="apple">
+  <span class="halo"></span>
+  <svg viewBox="0 0 100 100" role="img">
+    <defs>
+      <radialGradient id="apBody" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#ff7a63"/>
+        <stop offset="34%" stop-color="#f03a32"/>
+        <stop offset="68%" stop-color="#c2161f"/>
+        <stop offset="100%" stop-color="#7d0a13"/>
+      </radialGradient>
+      <linearGradient id="apLeaf" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#2f7d3f"/>
+        <stop offset="100%" stop-color="#79c46a"/>
+      </linearGradient>
+      <radialGradient id="apHi" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".85"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M50 30c-4-6-12-10-20-7C18 27 14 42 18 56c4 16 18 30 32 30s28-14 32-30c4-14 0-29-12-33-8-3-16 1-20 7z"
+          fill="url(#apBody)"/>
+    <ellipse cx="35" cy="45" rx="9" ry="13" transform="rotate(-24 35 45)" fill="url(#apHi)" opacity=".55"/>
+    <ellipse cx="66" cy="62" rx="10" ry="16" transform="rotate(22 66 62)" fill="#5d040c" opacity=".22"/>
+    <path d="M50 30c0-7-2-13-7-18" stroke="#6b4425" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M53 22c4.5-9 15-12 22-9.6-.8 9.4-11 16-22 9.6z" fill="url(#apLeaf)"/>
+    <path d="M57 16c5-2 11-3 17-3" stroke="#2b6b37" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/>
+  </svg>
+  <span class="shine"></span>
+  <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+  </div>
+</div>
 
 <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
 
@@ -156,6 +258,7 @@
 <div class="title-wrap">
   <h1>Merry <em>Christmas</em></h1>
   <div class="hair"></div>
+  <div class="greet">祝在<b>金华</b>的小青娃 · 平安夜快乐</div>
   <div class="sub">愿灯火长明 · 岁岁平安</div>
 </div>
 
