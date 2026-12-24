@@ -5,7 +5,8 @@
 - **入口**：`index.html`（CSS / JS 全部内联，双击即可打开）
 - **交互**：拖动旋转 · 滚轮缩放 · 轻点任意位置触发火花
 - **技术**：原生 Canvas 2D 三维投影，粒子针叶 + 螺旋灯串 + 挂饰 + 树顶星 + 飘雪
-- **背景音乐**：`assets/bgm.mp3`，原创八音盒 + 钢琴小品，90 秒、首尾淡入淡出可循环
+- **背景音乐**：`assets/bgm.mp3` —《So Big a World（English ver.）》，英文女声单曲，2 分 30 秒，
+  钢琴 / 八音盒 / 铃铛 + 弦乐，主题「世界这么大，还是遇见了你」；`assets/bgm-box-instrumental.mp3` 为同主题纯器乐版（90 秒）
 - **音乐交互**：首次点击 / 拖动页面自动开始；右侧圆钮切换播放；开关状态记在 localStorage；切到后台自动暂停
 - **适配**：桌面与移动端自适应，支持 `prefers-reduced-motion`
 
@@ -25,3 +26,42 @@ python3 -m http.server 8000
 
 ---
 Merry Christmas · 愿灯火长明
+
+## 《So Big a World》歌词（原创）
+
+```
+[Verse 1]
+The city's sleeping under snow
+A thousand windows, soft and low
+I used to walk these streets alone
+Counting lights that weren't my own
+Then one winter, there you were
+Quiet as a falling star
+
+[Chorus]
+What a big world, still I found you
+Out of everyone, somehow you
+Every road was leading here
+To this quiet, to this year
+What a big world, still we met
+Nothing I would ever forget
+Hold my hand, the snow keeps falling down
+
+[Verse 2]
+We don't need a reason why
+Just a window and a sky
+Let the bells ring out of tune
+Let December come too soon
+All the miles I never knew
+Were only walking me to you
+
+[Bridge]
+If the morning takes the snow
+I will still be here to know
+Every light was leading home
+
+[Outro]
+What a big world, still we met
+```
+
+> 歌词与旋律为原创，取向呼应《世界这么大还是遇见你》的意境，非原曲翻译或翻唱，可自由用于本页。

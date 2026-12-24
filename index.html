@@ -138,7 +138,7 @@
 
 <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
 
-<button id="musicBtn" class="music-btn" type="button" aria-label="播放背景音乐" title="背景音乐">
+<button id="musicBtn" class="music-btn" type="button" aria-label="播放背景音乐" title="So Big a World · English ver.">
   <span class="ring"></span>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M9 18V6.5l9-2.1V16"/>
@@ -741,7 +741,7 @@
   var btn = document.getElementById('musicBtn');
   var hint = document.getElementById('musicHint');
   var KEY = 'xm-tree-bgm';
-  var TARGET = 0.5;
+  var TARGET = 0.42;
   var playing = false, hintTimer = null, unlocking = false;
 
   var saved = null;
@@ -787,7 +787,7 @@
         mark(true);
         fadeTo(TARGET, 1500);
         try { localStorage.setItem(KEY, 'on'); } catch (e) {}
-        hideHint();
+        showHint('♪ So Big a World · English ver.', true);
       } else {
         mark(false);
         showHint('点击开启背景音乐', false);
